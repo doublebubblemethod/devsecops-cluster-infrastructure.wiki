@@ -1,14 +1,35 @@
 ### This guide documents the step-by-step process to set up a Kubernetes cluster with a master (control plane) and worker (slave) nodes on VMs. It includes cluster initialization, node join commands, troubleshooting, and useful utilities.
 
----
-
 ## Config on each node:
 `sudo hostnamectl set-hostname tools-<node name>.cluster.com`   
 Add local DNS domain name for out master node: 
 `sudo vim /etc/hosts`  
 add the line:
 `172.28.0.4 tools-main.cluster.com`
-## 1. Initialize the Kubernetes Control Plane (Master)
+
+On master node:
+`sudo iptables -A INPUT -p tcp --dport 6443 -j ACCEPT`   
+`sudo iptables -A INPUT -p tcp --dport 2379:2380 -j ACCEPT`  
+`sudo iptables -A INPUT -p tcp --dport 10250 -j ACCEPT`  
+`sudo iptables -A INPUT -p tcp --dport 10251 -j ACCEPT`  
+`sudo iptables -A INPUT -p tcp --dport 10252 -j ACCEPT`   
+
+On agent nodes:
+`sudo iptables -A INPUT -p tcp --dport 10250 -j ACCEPT `  
+`sudo iptables -A INPUT -p tcp --dport 10256 -j ACCEPT`  
+`sudo iptables -A INPUT -p tcp --dport 30000:32767 -j ACCEPT`  
+
+On all machines for MetalLB:
+`sudo iptables -A INPUT -p udp --dport 7946 -j ACCEPT`  
+`sudo iptables -A INPUT -p tcp --dport 7946 -j ACCEPT`  
+
+Then on all machines do:
+`sudo iptables-save | sudo tee /etc/iptables/rules.v4 > /dev/null`  
+
+And check if appropriate ports are open: 
+`ss -lntu | grep -E '2379|2380|4240|6443|8472|9090'`   
+
+## Initialize the Kubernetes Control Plane (Master)
 
 Run this command on the master node to initialize the cluster with your network CIDR (Cilium CNI uses 10.0.0.0/8 by default), control plane endpoint, API server address, and to upload certificates:
 
