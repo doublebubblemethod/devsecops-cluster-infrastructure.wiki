@@ -1,15 +1,11 @@
 ## This guide explains how to configure the VirtualBox networking for a Kubernetes cluster consisting of a control plane (master) and agent (worker) nodes. It enables inter-node communication and external internet access.
 
----
-
-## Objectives
+### Objectives
 
 - Enable VM-to-VM communication over a **host-only network**
 - Provide **internet access** to each VM
 
----
-
-## 1. Create Host-Only Network for Node Communication
+## Create Host-Only Network for Node Communication
 
 The host-only network enables internal communication between all nodes in the cluster. This creates vboxnet1 and assigns IPs in the 172.28.0.0/16 range:
 
@@ -61,6 +57,6 @@ Useful Commands (for both Hast and VMs:
 
 ## Final VM Network Layout
 
-tools-master-0.cluster.com: 172.28.0.4/16 | 192.168.1.91/24 (Bridged) | Inter-node + Internet
-tools-agent-0.cluster.com: 172.28.0.5/16 | 172.27.0.5/16 (NAT) | Inter-node + Internet
-tools-agent-1.cluster.com: 172.28.0.6/16 | 172.27.0.6/16 (NAT) | Inter-node + Internet
+tools-master-0.cluster.com: 172.28.0.4/16 | 192.168.1.91/24 (Bridged) | Inter-node + Internet  
+tools-agent-0.cluster.com: 172.28.0.5/16 | 172.27.0.5/16 (NAT) | Inter-node + Internet  
+tools-agent-1.cluster.com: 172.28.0.6/16 | 172.27.0.6/16 (NAT) | Inter-node + Internet  
