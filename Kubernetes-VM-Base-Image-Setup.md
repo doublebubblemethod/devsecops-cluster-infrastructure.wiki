@@ -1,4 +1,4 @@
-## 1. VirtualBox Guest Utilities, basic tools  
+## VirtualBox Guest Utilities, basic tools  
 `sudo apt-get install virtualbox-guest-utils`  
 
 Check local time synchronization status  
@@ -15,6 +15,9 @@ Grant passwordless sudo for user "base" (edit sudoers)
 `sudo vim /etc/sudoers`  
 Add this line:  
 `base ALL=(ALL) NOPASSWD: ALL`  
+
+For future network configuration:  
+`sudo apt-get install iptables-persistent`  
 
 Upgrade all packages (remove old)  
 `sudo apt-get dist-upgrade -y`  
@@ -110,6 +113,7 @@ Test the results and check the version consistency
 `sudo systemctl restart kubelet`  
 `sudo systemctl status containerd`  
 `sudo systemctl status kubelet`  
+
 
 ### Setup Shared Folder (VirtualBox) for easy share of manifests  
 `mkdir Kubernetes`  
