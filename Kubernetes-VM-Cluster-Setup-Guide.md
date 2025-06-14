@@ -2,6 +2,12 @@
 
 ---
 
+## Config on each node:
+`sudo hostnamectl set-hostname tools-<node name>.cluster.com`   
+Add local DNS domain name for out master node: 
+`sudo vim /etc/hosts`  
+add the line:
+`172.28.0.4 tools-main.cluster.com`
 ## 1. Initialize the Kubernetes Control Plane (Master)
 
 Run this command on the master node to initialize the cluster with your network CIDR (Cilium CNI uses 10.0.0.0/8 by default), control plane endpoint, API server address, and to upload certificates:
@@ -37,7 +43,7 @@ _Note: If you encounter connectivity issues, copy the $HOME/.kube/config file fr
 Set Internal Node IP Address (on each node)
 To avoid kubelet issues with multiple network interfaces, specify the internal IP address in kubelet configuration:  
 `sudo nano /etc/default/kubelet`   
-`KUBELET_EXTRA_ARGS="--node-ip=172.28.0.4"`  
+`KUBELET_EXTRA_ARGS="--node-ip=<node's ip>"`  
 `sudo systemctl daemon-reload`  
 `sudo systemctl restart kubelet`   
 
