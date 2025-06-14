@@ -1,4 +1,4 @@
-# This guide explains how to configure the VirtualBox networking for a Kubernetes cluster consisting of a control plane (master) and agent (worker) nodes. It enables inter-node communication and external internet access.
+## This guide explains how to configure the VirtualBox networking for a Kubernetes cluster consisting of a control plane (master) and agent (worker) nodes. It enables inter-node communication and external internet access.
 
 ---
 
